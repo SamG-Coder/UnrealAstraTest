@@ -1,0 +1,460 @@
+[
+  {
+    "name": "_headers",
+    "chunks": [
+      "3f07106d7876677c64b6e8e6b3683fd2c2970db7c899799fc2fc046f6be3e0e2"
+    ],
+    "format": "raw",
+    "sha256": "3f07106d7876677c64b6e8e6b3683fd2c2970db7c899799fc2fc046f6be3e0e2"
+  },
+  {
+    "name": "Engine/Config/StagedBuild_Ridge.ini",
+    "chunks": [
+      "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5"
+    ],
+    "format": "raw",
+    "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5"
+  },
+  {
+    "name": "Engine/Content/Renderer/TessellationTable.bin",
+    "chunks": [
+      "2e913bf6c280df65fc79e110ccf69c35d473579f7904be206fce52fc27b1eb6a"
+    ],
+    "format": "br",
+    "sha256": "edc4f3b628a139c5e185bbaeca661c95c1f427368d3b92892c5cff36c56dd941"
+  },
+  {
+    "name": "Engine/Content/Renderer/TessellationTable.bin.br",
+    "chunks": [
+      "2e913bf6c280df65fc79e110ccf69c35d473579f7904be206fce52fc27b1eb6a"
+    ],
+    "format": "raw",
+    "sha256": "2e913bf6c280df65fc79e110ccf69c35d473579f7904be206fce52fc27b1eb6a"
+  },
+  {
+    "name": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin",
+    "chunks": [
+      "1610529f501227858e031c4b56f866ee0db47c049b1ea81234979afbffacd3e4"
+    ],
+    "format": "br",
+    "sha256": "e6ad27952582218e937d44c75ee7fb9f10f1c9686e2fc6cd4168b4db49623f39"
+  },
+  {
+    "name": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin.br",
+    "chunks": [
+      "1610529f501227858e031c4b56f866ee0db47c049b1ea81234979afbffacd3e4"
+    ],
+    "format": "raw",
+    "sha256": "1610529f501227858e031c4b56f866ee0db47c049b1ea81234979afbffacd3e4"
+  },
+  {
+    "name": "index.html",
+    "chunks": [
+      "50428938f7ba8175e00f01a65cd1a307fbbc2853686a3b9f34ba775a6fd7075a"
+    ],
+    "format": "br",
+    "sha256": "de76ac0f1fd701200c2895ae89f721b36cdffe594cf5169b50252e2955ea3133"
+  },
+  {
+    "name": "index.html.br",
+    "chunks": [
+      "50428938f7ba8175e00f01a65cd1a307fbbc2853686a3b9f34ba775a6fd7075a"
+    ],
+    "format": "raw",
+    "sha256": "50428938f7ba8175e00f01a65cd1a307fbbc2853686a3b9f34ba775a6fd7075a"
+  },
+  {
+    "name": "NOTICES.txt",
+    "chunks": [
+      "ba49ae5586f817b36a2772269f71f899cb1f54b5f2720fad951319edd5e140b8"
+    ],
+    "format": "raw",
+    "sha256": "ba49ae5586f817b36a2772269f71f899cb1f54b5f2720fad951319edd5e140b8"
+  },
+  {
+    "name": "Ridge/Binaries/Wasm/Ridge-Wasm-Shipping.js",
+    "chunks": [
+      "fa998b2c16c47d59ea3b9041471227503c11b5a0bea82b47ce7cb68200e4599c"
+    ],
+    "format": "br",
+    "sha256": "51e6a04804485e8438738987204d5999aeda7358d854ab83c72fc396815a3380"
+  },
+  {
+    "name": "Ridge/Binaries/Wasm/Ridge-Wasm-Shipping.js.br",
+    "chunks": [
+      "fa998b2c16c47d59ea3b9041471227503c11b5a0bea82b47ce7cb68200e4599c"
+    ],
+    "format": "raw",
+    "sha256": "fa998b2c16c47d59ea3b9041471227503c11b5a0bea82b47ce7cb68200e4599c"
+  },
+  {
+    "name": "Ridge/Binaries/Wasm/Ridge-Wasm-Shipping.wasm",
+    "chunks": [
+      "fc4044148ec3e9e5bdcf91238e6a438d96e2550ae2e0d96826cca7cb6d9a4913"
+    ],
+    "format": "br",
+    "sha256": "3a6d2c4a7ca2ddb7c36e84ada6274f8268fe7dff53621e0ce58a32f0472ed1ff"
+  },
+  {
+    "name": "Ridge/Binaries/Wasm/Ridge-Wasm-Shipping.wasm.br",
+    "chunks": [
+      "fc4044148ec3e9e5bdcf91238e6a438d96e2550ae2e0d96826cca7cb6d9a4913"
+    ],
+    "format": "raw",
+    "sha256": "fc4044148ec3e9e5bdcf91238e6a438d96e2550ae2e0d96826cca7cb6d9a4913"
+  },
+  {
+    "name": "Ridge/Content/Paks/global.ucas",
+    "chunks": [
+      "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    ],
+    "format": "raw",
+    "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+  },
+  {
+    "name": "Ridge/Content/Paks/global.utoc",
+    "chunks": [
+      "70864cfd7f419932f1f58bff706682b28cc392da3230f32797f9f3f775e6d5d5"
+    ],
+    "format": "raw",
+    "sha256": "70864cfd7f419932f1f58bff706682b28cc392da3230f32797f9f3f775e6d5d5"
+  },
+  {
+    "name": "Ridge/Content/Paks/Ridge-Wasm.pak",
+    "chunks": [
+      "967494a883ff878fc009e9e9f663b3c01f9535549219629ec637e313ea32eb18"
+    ],
+    "format": "br",
+    "sha256": "d7cac47ec80d78d30110cf1fc7c24024217ed71bb45a7624bf8879845989c73b"
+  },
+  {
+    "name": "Ridge/Content/Paks/Ridge-Wasm.pak.br",
+    "chunks": [
+      "967494a883ff878fc009e9e9f663b3c01f9535549219629ec637e313ea32eb18"
+    ],
+    "format": "raw",
+    "sha256": "967494a883ff878fc009e9e9f663b3c01f9535549219629ec637e313ea32eb18"
+  },
+  {
+    "name": "Ridge/Content/Paks/Ridge-Wasm.ucas",
+    "chunks": [
+      "784721f19e14cc5e94b12483acf922b33f59bc89a7bbb248046bede3fe6ac8b4",
+      "0033ec43b3c7ce7a6e11b071b9e42418ae6aea7cb2ae0fd7bffb11fe6138a1d1",
+      "695c12ee82047d91e71d2b3184d714f965d3d8172c4e9db39307e6b69395b11b"
+    ],
+    "format": "gz",
+    "sha256": "6c8c156a634bac5afc02fe09ee9069f502b97d2cda55a20d20a49af3ba4b36e9"
+  },
+  {
+    "name": "Ridge/Content/Paks/Ridge-Wasm.utoc",
+    "chunks": [
+      "104854ee4816e07b1bc7d36b80f112ecd2892c6899f1670e2d97c1db16174849"
+    ],
+    "format": "br",
+    "sha256": "3ca275e4bea65b3734fe20f59a31a0a0266ad4420893eef9ac0a2ad72702299b"
+  },
+  {
+    "name": "Ridge/Content/Paks/Ridge-Wasm.utoc.br",
+    "chunks": [
+      "104854ee4816e07b1bc7d36b80f112ecd2892c6899f1670e2d97c1db16174849"
+    ],
+    "format": "raw",
+    "sha256": "104854ee4816e07b1bc7d36b80f112ecd2892c6899f1670e2d97c1db16174849"
+  },
+  {
+    "name": "Ridge/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode",
+    "chunks": [
+      "efe26a6744cd532ba3f625dc2d17bd7de1f5a064921d434734e123fbfbabad5e"
+    ],
+    "format": "br",
+    "sha256": "dd27edcb310e1cb65312b58100f2c84aba26c0e33bf959760f96b2d6c05c453f"
+  },
+  {
+    "name": "Ridge/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode.br",
+    "chunks": [
+      "efe26a6744cd532ba3f625dc2d17bd7de1f5a064921d434734e123fbfbabad5e"
+    ],
+    "format": "raw",
+    "sha256": "efe26a6744cd532ba3f625dc2d17bd7de1f5a064921d434734e123fbfbabad5e"
+  },
+  {
+    "name": "Ridge/Content/ShaderArchive-Ridge-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode",
+    "chunks": [
+      "317c58d5bcdf7c50e56381a84a26c8915f3de6357995c45645bf4fa4f4a9b7a0"
+    ],
+    "format": "br",
+    "sha256": "24a3b0d261c1f5db46a05bba422fe13ce7f528ee2585ac01b9c68aa9f8eb9b3b"
+  },
+  {
+    "name": "Ridge/Content/ShaderArchive-Ridge-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode.br",
+    "chunks": [
+      "317c58d5bcdf7c50e56381a84a26c8915f3de6357995c45645bf4fa4f4a9b7a0"
+    ],
+    "format": "raw",
+    "sha256": "317c58d5bcdf7c50e56381a84a26c8915f3de6357995c45645bf4fa4f4a9b7a0"
+  },
+  {
+    "name": "Ridge/Content/ShaderAssetInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.assetinfo.json",
+    "chunks": [
+      "83e1bb9f0310003fba86374a3dd66cacd815833d5550dc8f358b84ba49456c30"
+    ],
+    "format": "br",
+    "sha256": "29764751f7f176c2c0b95e6a66b3e95541eb4b604e15c743cedda76a0c65c3f8"
+  },
+  {
+    "name": "Ridge/Content/ShaderAssetInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.assetinfo.json.br",
+    "chunks": [
+      "83e1bb9f0310003fba86374a3dd66cacd815833d5550dc8f358b84ba49456c30"
+    ],
+    "format": "raw",
+    "sha256": "83e1bb9f0310003fba86374a3dd66cacd815833d5550dc8f358b84ba49456c30"
+  },
+  {
+    "name": "Ridge/Content/ShaderAssetInfo-Ridge-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.assetinfo.json",
+    "chunks": [
+      "b5b6a00e16f2a4d9a5d4609ad14f5d01f5ab8d207318d12d8ba19caa64034a01"
+    ],
+    "format": "br",
+    "sha256": "be7d33eab020f86e254363704dc0232112d65a1c1910a887352c005c38349e05"
+  },
+  {
+    "name": "Ridge/Content/ShaderAssetInfo-Ridge-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.assetinfo.json.br",
+    "chunks": [
+      "b5b6a00e16f2a4d9a5d4609ad14f5d01f5ab8d207318d12d8ba19caa64034a01"
+    ],
+    "format": "raw",
+    "sha256": "b5b6a00e16f2a4d9a5d4609ad14f5d01f5ab8d207318d12d8ba19caa64034a01"
+  },
+  {
+    "name": "Ridge/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo",
+    "chunks": [
+      "b0a8ffda756b7d92e2fa6446e889fc27abc7f6cfe3788e26c5c39ea44017e535"
+    ],
+    "format": "br",
+    "sha256": "64eb4572ad2cb2a44ff3a530c9606a190fba572a2d4c9d03b84dbbe11569beb1"
+  },
+  {
+    "name": "Ridge/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo.br",
+    "chunks": [
+      "b0a8ffda756b7d92e2fa6446e889fc27abc7f6cfe3788e26c5c39ea44017e535"
+    ],
+    "format": "raw",
+    "sha256": "b0a8ffda756b7d92e2fa6446e889fc27abc7f6cfe3788e26c5c39ea44017e535"
+  },
+  {
+    "name": "Ridge/Content/ShaderTypeInfo-Ridge-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo",
+    "chunks": [
+      "ad3ae9dd74a77318f52f961b777f40fe8113860430166bbca4c971f2b174091a"
+    ],
+    "format": "br",
+    "sha256": "4dd60faf44732ab7e796d79d4d9dc5c4a2b7bdd8786472b58dff6919571a4c5b"
+  },
+  {
+    "name": "Ridge/Content/ShaderTypeInfo-Ridge-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo.br",
+    "chunks": [
+      "ad3ae9dd74a77318f52f961b777f40fe8113860430166bbca4c971f2b174091a"
+    ],
+    "format": "raw",
+    "sha256": "ad3ae9dd74a77318f52f961b777f40fe8113860430166bbca4c971f2b174091a"
+  },
+  {
+    "name": "ridge.png",
+    "chunks": [
+      "0fa28d31a70ef2cbc61cb3aac46c3a27a27a03d88f89291580f393adc0c91f11"
+    ],
+    "format": "raw",
+    "sha256": "0fa28d31a70ef2cbc61cb3aac46c3a27a27a03d88f89291580f393adc0c91f11"
+  },
+  {
+    "name": "sw.js",
+    "chunks": [
+      "68d5bc2131c9bafd690bf85172b991378526ddccc251d09c06e1c8da553ea8dd"
+    ],
+    "format": "br",
+    "sha256": "eafaa7e9626328cd67365ff4098282724c576816324dbcfa562064f2999b1fa0"
+  },
+  {
+    "name": "sw.js.br",
+    "chunks": [
+      "68d5bc2131c9bafd690bf85172b991378526ddccc251d09c06e1c8da553ea8dd"
+    ],
+    "format": "raw",
+    "sha256": "68d5bc2131c9bafd690bf85172b991378526ddccc251d09c06e1c8da553ea8dd"
+  },
+  {
+    "name": "UECommandLine.txt",
+    "chunks": [
+      "dd5ce996d5f85fddb5dc11111cffb1fc77d97f1b8ed6f5a0c0b3b670deaa8837"
+    ],
+    "format": "raw",
+    "sha256": "dd5ce996d5f85fddb5dc11111cffb1fc77d97f1b8ed6f5a0c0b3b670deaa8837"
+  },
+  {
+    "name": "wasm-cache.json",
+    "chunks": [
+      "d2e2621280db79bf6d522056d0afe717f42c3ed488a892778d7cd8e5e658a0a3"
+    ],
+    "format": "raw",
+    "sha256": "d2e2621280db79bf6d522056d0afe717f42c3ed488a892778d7cd8e5e658a0a3"
+  },
+  {
+    "name": "wasm-compat.js",
+    "chunks": [
+      "64ede0da65e9df2614daadb1474d1b976e3e2ae2b66c70644cc27fb008b01762"
+    ],
+    "format": "br",
+    "sha256": "1e022f4d985fc31a5e875ca24b41cdeca5e560e172c9a5497b597fdb2d50038c"
+  },
+  {
+    "name": "wasm-compat.js.br",
+    "chunks": [
+      "64ede0da65e9df2614daadb1474d1b976e3e2ae2b66c70644cc27fb008b01762"
+    ],
+    "format": "raw",
+    "sha256": "64ede0da65e9df2614daadb1474d1b976e3e2ae2b66c70644cc27fb008b01762"
+  },
+  {
+    "name": "wasm-debug.js",
+    "chunks": [
+      "66491a481f4fa54d1ab1a160fc95ad54d0b8863d07e6a7b921304904614b44bd"
+    ],
+    "format": "br",
+    "sha256": "fdc291dd1202cc05668e6ad22cf2dadc754cd6a806e16955c1b5d232cfecfca5"
+  },
+  {
+    "name": "wasm-debug.js.br",
+    "chunks": [
+      "66491a481f4fa54d1ab1a160fc95ad54d0b8863d07e6a7b921304904614b44bd"
+    ],
+    "format": "raw",
+    "sha256": "66491a481f4fa54d1ab1a160fc95ad54d0b8863d07e6a7b921304904614b44bd"
+  },
+  {
+    "name": "wasm-harness.js",
+    "chunks": [
+      "867cb44cb888ed44fa4ac4e1bdbf972e7e942d1dda31e2528d53bbe7544d3801"
+    ],
+    "format": "br",
+    "sha256": "e41709b840a667080145dfe24ab3f01d7a2cf505c0973dfb27a4e9b7dd8c68ad"
+  },
+  {
+    "name": "wasm-harness.js.br",
+    "chunks": [
+      "867cb44cb888ed44fa4ac4e1bdbf972e7e942d1dda31e2528d53bbe7544d3801"
+    ],
+    "format": "raw",
+    "sha256": "867cb44cb888ed44fa4ac4e1bdbf972e7e942d1dda31e2528d53bbe7544d3801"
+  },
+  {
+    "name": "wasm-loader.js",
+    "chunks": [
+      "d380e89e697794001c72a2558c509b1bb12d2555f00cb3f4c6d8576e2985026b"
+    ],
+    "format": "br",
+    "sha256": "112b5b1c97abe45f5344ae48e13e6a9041c858779c23e5760bc33e2dbe4809cd"
+  },
+  {
+    "name": "wasm-loader.js.br",
+    "chunks": [
+      "d380e89e697794001c72a2558c509b1bb12d2555f00cb3f4c6d8576e2985026b"
+    ],
+    "format": "raw",
+    "sha256": "d380e89e697794001c72a2558c509b1bb12d2555f00cb3f4c6d8576e2985026b"
+  },
+  {
+    "name": "wasm-manifest.json",
+    "chunks": [
+      "eb3e31c9d974ea6a9f53c2defb700236406eba805374c190abb5b66f1f2c65b8"
+    ],
+    "format": "br",
+    "sha256": "d75a3785cabd9b1ae1286bbacdf5b628d75b0d90938de1eaea61f3e8642e9f9e"
+  },
+  {
+    "name": "wasm-manifest.json.br",
+    "chunks": [
+      "eb3e31c9d974ea6a9f53c2defb700236406eba805374c190abb5b66f1f2c65b8"
+    ],
+    "format": "raw",
+    "sha256": "eb3e31c9d974ea6a9f53c2defb700236406eba805374c190abb5b66f1f2c65b8"
+  },
+  {
+    "name": "wasm-memory.js",
+    "chunks": [
+      "5e54e95cf9d805ea6c5ae394608f44f413dd1dc367ba06264545bd52beca3a43"
+    ],
+    "format": "br",
+    "sha256": "d1620ee3eed4c19c40694d18c9036493b737bdd00377a14dc76c43261953d3cb"
+  },
+  {
+    "name": "wasm-memory.js.br",
+    "chunks": [
+      "5e54e95cf9d805ea6c5ae394608f44f413dd1dc367ba06264545bd52beca3a43"
+    ],
+    "format": "raw",
+    "sha256": "5e54e95cf9d805ea6c5ae394608f44f413dd1dc367ba06264545bd52beca3a43"
+  },
+  {
+    "name": "wasm-play.js",
+    "chunks": [
+      "ef97885984581eec6e4cf4edf07bf16d900d1da05624c64fdd71845235318f0d"
+    ],
+    "format": "br",
+    "sha256": "f16b7f48fb6af4e001673d1a39e5cd0f6306ab0cc42581649cbb1dd845d004cc"
+  },
+  {
+    "name": "wasm-play.js.br",
+    "chunks": [
+      "ef97885984581eec6e4cf4edf07bf16d900d1da05624c64fdd71845235318f0d"
+    ],
+    "format": "raw",
+    "sha256": "ef97885984581eec6e4cf4edf07bf16d900d1da05624c64fdd71845235318f0d"
+  },
+  {
+    "name": "wasm-prewarm.js",
+    "chunks": [
+      "c9e2a53f05e0f188962f331a8df787557ee2e5121f757532e6ee43dd2ae437de"
+    ],
+    "format": "br",
+    "sha256": "27a1dc5b7d321794e640415ca0794f9d7961c0bf326ac6adc0764fec8ba7bec4"
+  },
+  {
+    "name": "wasm-prewarm.js.br",
+    "chunks": [
+      "c9e2a53f05e0f188962f331a8df787557ee2e5121f757532e6ee43dd2ae437de"
+    ],
+    "format": "raw",
+    "sha256": "c9e2a53f05e0f188962f331a8df787557ee2e5121f757532e6ee43dd2ae437de"
+  },
+  {
+    "name": "wasm-profile.js",
+    "chunks": [
+      "76c6fee0a4c47c4bbeece7933a45428b3c01f013ae37d85cfa7d3ae1dc81d2f5"
+    ],
+    "format": "br",
+    "sha256": "a6068457d1c066e36f17d66e137a45c1ab1d058ac6e10adfaa3667a57bc73af6"
+  },
+  {
+    "name": "wasm-profile.js.br",
+    "chunks": [
+      "76c6fee0a4c47c4bbeece7933a45428b3c01f013ae37d85cfa7d3ae1dc81d2f5"
+    ],
+    "format": "raw",
+    "sha256": "76c6fee0a4c47c4bbeece7933a45428b3c01f013ae37d85cfa7d3ae1dc81d2f5"
+  },
+  {
+    "name": "wasm-strings.js",
+    "chunks": [
+      "d0456f219aa2d5f0e7f9e2b06497b72d232e06d75e0d8e270d9598821845d7d4"
+    ],
+    "format": "raw",
+    "sha256": "d0456f219aa2d5f0e7f9e2b06497b72d232e06d75e0d8e270d9598821845d7d4"
+  },
+  {
+    "name": "wasm-tiers.json",
+    "chunks": [
+      "bf24f2489685ea543006fa0541d20306b000a0832682ae2d1d61f780b330c4e5"
+    ],
+    "format": "raw",
+    "sha256": "bf24f2489685ea543006fa0541d20306b000a0832682ae2d1d61f780b330c4e5"
+  }
+]

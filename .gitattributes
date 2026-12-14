@@ -1,0 +1,4 @@
+export/* binary
+*.json text eol=lf
+*.yml text eol=lf
+*.mjs text eol=lf
