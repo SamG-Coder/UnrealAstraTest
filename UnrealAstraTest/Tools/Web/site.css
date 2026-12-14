@@ -1,0 +1,30 @@
+:root{--paint:#ff453f;--accent:#ff453f;--cover-top:#101822;--cover-bottom:#05090f;--title:#fff;--line:#666}
+#cover #art{background:linear-gradient(90deg,#050712ed,rgba(6,10,17,.63) 24%,transparent 58%),linear-gradient(0deg,#03071186,transparent 40%),url('preview.png') 47% 55%/cover no-repeat}
+#art .title{text-align:left;top:37cqh;left:6.2cqw;right:auto;width:min(38cqw,530px);transform:translateY(-36%);padding-bottom:1rem}
+#art h1{margin:0 0 0 -.05em;font:italic 950 min(4.5cqw,8cqh)/1.04 'Arial Black',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.068em;color:#fff;text-shadow:0 4px 32px #02061199}
+#art h1:before{content:"WebAssembly / WebGPU";display:flex;align-items:center;width:max-content;letter-spacing:.23em;font:700 clamp(11px,1.08cqw,18px)/1.42 'Segoe UI',sans-serif;letter-spacing:.245em;color:#f4ede6;margin:0 0 .65em .4em;padding-left:13px;border-left:4px solid var(--paint)}
+#cover #loader{margin:clamp(16px,3cqh,38px) 0 0;width:95%}
+#loader .bar{background:#fff3;border:0;height:3px;border-radius:0}
+#progress-text{font-size:clamp(12px,1.25cqw,16px);margin-top:12px;text-align:left}
+#cover.click #progress-text{color:#fff;display:inline-block;padding:13px 28px;border-radius:4px;background:#e3292f;font:700 17px/1.3 system-ui;box-shadow:0 2px 24px #49050955}
+#cover.click .bar{display:none}
+#steps{top:auto;bottom:32px;left:6.2cqw;padding:0;background:none;text-shadow:0 1px 4px #000;pointer-events:none}
+#cover.click #steps,#steps li:not(.active){display:none}
+#keyguide{position:absolute;bottom:5cqh;right:4cqw;text-align:right;color:#ecf0f5;font-size:14px;line-height:2.15;text-shadow:0 1px 3px #000}
+#keyguide kbd{font:650 13px/1.45 system-ui;color:white;border:1px solid #ffffff60;min-width:11px;background:#06101ad9;padding:2px 7px;border-radius:4px;margin-right:5px}
+#keyguide span{display:block}
+#notice{margin:14px 0 0;width:100%;font-size:13px}
+#cover.unsupported #art{background:linear-gradient(#060b1566,#050912da),url('preview.png') center/cover}
+#cover.unsupported #keyguide,#cover:has(.card:not([hidden])) #keyguide,#cover:has(#art[hidden]) #keyguide{display:none}
+#cover.unsupported .title{width:auto;left:auto;transform:none}
+#cover.unsupported h1:before{display:none}
+#driving{position:fixed;inset:0;pointer-events:none;display:none;z-index:3}
+#driving .pair{position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));display:flex;gap:14px}
+#driving button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:#151c29a8;border:1px solid #fff7;color:#fff;font:700 15px/1.1 system-ui;border-radius:25px;min-width:clamp(53px,8vw,95px);height:clamp(53px,8vw,95px);backdrop-filter:blur(5px)}
+#driving button.down{background:#e3292fc9}
+#driving .turn{font-size:32px}
+#driving .small{height:auto;min-width:0;padding:9px 13px;font-size:13px}
+@media (any-pointer:coarse){body:has(#cover[hidden]) #driving{display:block}#keyguide{display:none}}
+@media(max-width:830px){#keyguide{display:none}#steps{bottom:13px}#notice{font-size:12px}#art .title{width:43cqw}}
+@media(orientation:portrait){#cover #art{background:linear-gradient(#030915ee,transparent 58%,#030915ce),url('preview.png') 49% 61%/cover no-repeat}#art .title{top:20cqh;width:86cqw}#art h1{font-size:10cqw}#keyguide{display:none}}
+#art h1{font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:-.045em;font-style:normal;font-weight:750;text-transform:none;text-wrap:balance}

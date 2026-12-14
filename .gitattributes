@@ -1,4 +1,12 @@
+* text=auto eol=lf
 export/* binary
-*.json text eol=lf
-*.yml text eol=lf
-*.mjs text eol=lf
+*.cmd text eol=crlf
+*.csv binary
+*.key binary
+*.uasset binary
+*.rmesh binary
+*.pcm binary
+*.png binary
+*.blend binary
+*.wav binary
+*.ptt binary

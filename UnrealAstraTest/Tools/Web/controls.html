@@ -1,0 +1,22 @@
+<div id="driving" aria-label="Driving controls">
+<div class="pair" style="left:4vw"><button data-key="A" class="turn" aria-label="Steer left">‹</button><button data-key="D" class="turn" aria-label="Steer right">›</button></div>
+<div class="pair" style="right:4vw"><button data-key="S">Brake</button><button data-key="W">Drive</button></div>
+<div class="pair" style="top:4vh;right:4vw;bottom:auto"><button data-key="P" class="small">Pause</button><button data-key="C" class="small">View</button><button data-key="R" class="small">Reset</button></div>
+</div>
+<script>
+(()=>{
+ const active=new Map();
+ function key(b,on){
+   const v=b.dataset.key,k=v.charCodeAt(0);
+   b.classList.toggle('down',on);
+   window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:v.toLowerCase(),code:'Key'+v,keyCode:k,which:k,bubbles:true,cancelable:true}));
+ }
+ function release(id){const b=active.get(id);if(!b)return;active.delete(id);if(![...active.values()].includes(b))key(b,false)}
+ for(const b of document.querySelectorAll('#driving button')){
+   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);active.set(e.pointerId,b);key(b,true)});
+   for(const name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>release(e.pointerId));
+   b.addEventListener('contextmenu',e=>e.preventDefault());
+ }
+ window.addEventListener('blur',()=>[...active.keys()].forEach(release));
+})();
+</script>

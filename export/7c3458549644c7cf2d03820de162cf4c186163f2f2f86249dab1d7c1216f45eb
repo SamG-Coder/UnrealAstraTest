@@ -1,0 +1,18 @@
+[
+  {"url": "Engine/Config/StagedBuild_UnrealAstraTest.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471", "br": 0},
+  {"url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72", "br": 118148},
+  {"url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 837273, "sha1": "42e7943fd382419e6e35739a884c5c9bc83e80c8", "br": 116772},
+  {"url": "UnrealAstraTest/Binaries/Wasm/UnrealAstraTest-Wasm-Shipping.js", "size": 230130, "sha1": "5ca20029bd284c187d10e130e4425ca5ae8eb5b0", "br": 48369},
+  {"url": "UnrealAstraTest/Binaries/Wasm/UnrealAstraTest-Wasm-Shipping.wasm", "size": 139422703, "sha1": "a071fbd5c29fba2ca8148c283a0607824b5dccdd", "br": 31505192, "code": "9cdaf60277c91ae0df0cc6fd0640c28fff7314ce"},
+  {"url": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.pak", "size": 19557447, "sha1": "4a85e447278ddb3e4ea19ea6f39223b6d434e90e", "br": 18209730},
+  {"url": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.ucas", "size": 123688336, "sha1": "a08fb5e7efc7ea21f5e3b65ea3316e6148f60ed5", "br": 0},
+  {"url": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.utoc", "size": 162463, "sha1": "56f766e372c05eea70e30d62df3b5895b7223ee1", "br": 84886},
+  {"url": "UnrealAstraTest/Content/Paks/global.ucas", "size": 16, "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff", "br": 0},
+  {"url": "UnrealAstraTest/Content/Paks/global.utoc", "size": 206, "sha1": "feefe947075479c18ecefc4229e5e36a5e043313", "br": 0},
+  {"url": "UnrealAstraTest/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5595890, "sha1": "75dd8acdde51485d5e85a8e46d90bdfdb7b157d0", "br": 2940438},
+  {"url": "UnrealAstraTest/Content/ShaderArchive-UnrealAstraTest-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1833706, "sha1": "d9455ba3e4d27207a6a80e8cad9f21acafa1e5c4", "br": 1034642},
+  {"url": "UnrealAstraTest/Content/ShaderAssetInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.assetinfo.json", "size": 17774, "sha1": "bb7e1b6d442dc3c851b54503ad5eb999ea69c58e", "br": 2144},
+  {"url": "UnrealAstraTest/Content/ShaderAssetInfo-UnrealAstraTest-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.assetinfo.json", "size": 14842, "sha1": "de800a74887b207868dc361e081b3987531c2576", "br": 2599},
+  {"url": "UnrealAstraTest/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 23120, "sha1": "28981b18a0635cdf08898b31e80cc516ba56c092", "br": 7653},
+  {"url": "UnrealAstraTest/Content/ShaderTypeInfo-UnrealAstraTest-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 7768, "sha1": "25a7c0f97af8ab9e38d495dec424bd62cf145356", "br": 1101}
+]

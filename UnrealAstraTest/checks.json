@@ -1,0 +1,15 @@
+{
+  "start_sightline_obstructions": [],
+  "geometry_files": 146,
+  "original_triangles": 12676424,
+  "placements": 1308,
+  "baked": 108,
+  "missing": [],
+  "planting_conflicts": [],
+  "pole_conflicts": [],
+  "lead_centre_clearance_m": 19.0,
+  "sample_count": 3600,
+  "end_station_m": 1572.8,
+  "minimum_player_edge_clearance_m": 1.302,
+  "potential_vehicle_contacts": []
+}

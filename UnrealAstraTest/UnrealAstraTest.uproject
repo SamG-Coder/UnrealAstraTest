@@ -1,0 +1,61 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Games",
+  "Description": "Unreal Astra Test",
+  "Modules": [
+    {
+      "Name": "UnrealAstraTest",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "OpenXR",
+      "Enabled": false
+    },
+    {
+      "Name": "Fab",
+      "Enabled": false
+    },
+    {
+      "Name": "AndroidFileServer",
+      "Enabled": false
+    },
+    {
+      "Name": "AIAssistant",
+      "Enabled": false
+    },
+    {
+      "Name": "AllToolsets",
+      "Enabled": false
+    },
+    {
+      "Name": "ToolsetRegistry",
+      "Enabled": false
+    },
+    {
+      "Name": "OnlineSubsystemUtils",
+      "Enabled": false
+    },
+    {
+      "Name": "OnlineSubsystemNull",
+      "Enabled": false
+    }
+  ]
+}
