@@ -62,7 +62,18 @@ for x in X:
             y=k*w*q
             row.append((xs(x,y,z),y,z))
         sides[j].append(row)
-C.grid(P,paint,tag='Coachwork / shoulder')
+# Preserve the shoulder pressings, but leave a full-width opening for the cabin.
+first,last=np.searchsorted(X,[-1.18,.81])
+P=np.array(P)
+C.grid(P[:first+1],paint,tag='Rear parcel deck')
+C.grid(P[last:],paint,tag='Scuttle and bonnet')
+for strip in (P[first:last+1,:11],P[first:last+1,-11:]):
+    C.grid(strip,paint,tag='Waist rail')
+    edge=strip[:,10 if strip[0,0,1]<0 else 0]
+    C.grid([edge,edge*[1,.982,0]+[0,0,.31]],black,tag='Door lining')
+for endrow in (P[first],P[last]):
+    edge=endrow[10:-10]
+    C.grid([edge,edge*[1,1,0]+[0,0,.24]],black,tag='Cabin bulkhead')
 for j,skin in enumerate(sides):C.grid(skin,paint,flip=j==0,tag='Rear quarter '+str(j))
 # Continuous quarter-to-quarter rear panel follows both fender ends.
 rows=[]
@@ -154,32 +165,78 @@ for x in [-2.116,-1.48]:line([lid(x,y,.035) for y in np.linspace(-.52,.52,29)],.
 stations=[(-1.592,.915,.687),(-1.31,1.057,.731),(-.974,1.221,.71),(-.55,1.319,.678),(-.19,1.342,.683),(.197,1.31,.695),(.645,1.12,.756),(1.103,.858,.796),(1.233,.808,.742)]
 def roofpoint(x,h,w,t,dz=0):
     return [x,t*w,h-(h-.82)*(.10*t*t+.91*t**8)+dz]
-rows=[[roofpoint(x,z,w,t)for t in np.linspace(-1.,1.,17)] for x,z,w in stations]
-patch('Fastback roof',rows,paint,steps=5)
-knots=np.arange(len(stations))
-spl=Spline(knots,np.array(stations))
-def roof(u,t,d=.011):
-    x,z,w=spl(np.atleast_1d(u))[0];return roofpoint(x,z,w,t,d)
-for a,b,wd,n in [(1.19,2.637,.655,'Rear glass'),(5.06,7.02,.732,'Screen')]:
-    pt=[[roof(v,t*wd*(.94+.05*cos(v)))for t in np.linspace(-1,1,31)]for v in np.linspace(a,b,35)]
-    C.grid(pt,glass,tag=n)
-    for k in [0,-1]:
-        line(pt[k],.011,gasket,n+' gasket')
-        line([row[k] for row in pt],.009,gasket,n+' gasket')
-    if a<2:
-        for row in pt[4::4]:line([(x,y,z+.0017)for x,y,z in row],.00045,surface('15161a',.88,.01,.02),'Heater',6)
+panes=Model('GT_Glass')
+clear=surface('6f929b',.146,0,.012,'Pane')
+sideglass=surface('597787',.172,0,.012,'Pane')
+spl=Spline(np.arange(len(stations)),np.array(stations))
+def roof(u,t,d=.0):
+    x,z,w=spl(np.atleast_1d(u))[0]
+    return np.array(roofpoint(x,z,w,t,d))
+def main_width(u):
+    return np.interp(u,[2.637,5.06],[.655,.732])*(.94+.05*cos(u))
+def side_top(u):
+    q=max(.08,min(1,(u-1.37)*.73,(7-u)*.73))
+    return .983-.226*q
+# Adjacent panels sample the same boundary at every station. No metal behind glass.
+cuts=[0,1.19,1.48,2.637,5.06,6.94,7.02,8]
+for lo,hi in zip(cuts,cuts[1:]):
+    U=np.linspace(lo,hi,max(5,round((hi-lo)*29)))
+    wind=1.19<=lo<2.637 or 5.06<=lo<7.02
+    side=1.48<=lo<6.94
+    def panel_rows(a,b,n):
+        return [[roof(u,t) for t in np.linspace(a(u),b(u),n)] for u in U]
+    crown=panel_rows(lambda u:-main_width(u),main_width,55)
+    obj=panes if wind else C
+    obj.grid(crown,clear if wind else paint,tag=('Rear glass' if lo<3 else 'Windscreen') if wind else 'Roof pressing')
+    if wind:
+        for i in [0,-1]:
+            line([row[i] for row in crown],.009,gasket,'Screen surround')
+        if lo in (1.19,5.06):line(crown[0],.011,gasket,'Lower seal')
+        if hi in (2.637,7.02):line(crown[-1],.011,gasket,'Upper seal')
+    for k in [-1,1]:
+        def ribbon(obj,a,b,n,material,name):
+            pts=panel_rows(lambda u:k*a(u),lambda u:k*b(u),n)
+            obj.grid(pts,material,flip=k<0,tag=name)
+            return pts
+        ribbon(C,main_width,side_top,13,paint,'Cantrail')
+        pts=ribbon(panes if side else C,side_top,lambda u:.991,23,sideglass if side else paint,'Door glass' if side else 'Pillar')
+        ribbon(C,lambda u:.991,lambda u:1.,3,gasket,'Belt moulding')
+        if side:
+            for t in (0,-1):line([row[t] for row in pts],.011,black,'Window seal')
+            if lo==1.48:line(pts[0],.012,gasket,'Quarter seal')
+            if hi==6.94:line(pts[-1],.012,gasket,'Quarter seal')
+for u in np.linspace(1.31,2.51,10):
+    line([roof(u,t,.0016) for t in np.linspace(-main_width(u),main_width(u),37)],.00047,black,'Heater',6)
+# High-backed sports seats with stitched bolsters, dark inner trims and dashboard.
+hide=surface('704938',.57,.012,.081,'Leaves')
+leather=surface('393c40',.49,.036,.063,'Leaves')
+welt=surface('aa8668',.64,.02,.09)
+def cushion(label,center,radii,rake,material):
+    def sp(v):return math.copysign(abs(v)**.56,v)
+    def pos(a,b):
+        z=radii[2]*sp(sin(b))
+        return [center[0]+radii[0]*sp(cos(a))*sp(cos(b))+z*rake,center[1]+radii[1]*sp(sin(a))*sp(cos(b)),center[2]+z]
+    C.grid([[pos(a,b) for b in np.linspace(-pi/2,pi/2,21)] for a in np.linspace(-pi,pi,41)],material,tag=label)
+for k in [-1,1]:
+    y=.352*k
+    cushion('Seat base',(-.048,y,.391),(.275,.241,.073),0,hide)
+    cushion('Seat shell',(-.327,y,.72),(.081,.247,.303),-.31,leather)
+    cushion('Sport backrest',(-.262,y,.72),(.068,.187,.284),-.31,hide)
+    cushion('Head restraint',(-.424,y,1.093),(.081,.156,.113),-.17,hide)
+    for side in [-1,1]:
+        cushion('Shoulder bolster',(-.218,y+side*.193,.731),(.091,.052,.27),-.306,hide)
+        line([(-.129-z*.309,y+side*.192,.73+z) for z in np.linspace(-.18,.18,16)],.002,welt,'Piping',7)
+    for z in np.linspace(.58,.85,6):
+        line([(-.197-(z-.72)*.31,y+t,z-.16*abs(t)) for t in np.linspace(-.125,.125,17)],.0022,leather,'Quilting',6)
+cushion('Dashboard',(.58,0,.738),(.24,.653,.123),0,leather)
+cushion('Console',(.016,0,.425),(.54,.102,.111),0,leather)
+cushion('Instrument cowl',(.445,-.352,.842),(.137,.227,.083),0,black)
+line([(.285+.034*sin(t),-.352+.173*cos(t),.785+.16*sin(t)) for t in np.linspace(0,2*pi,65)],.018,leather,'Wheel grip',16)
+line([(.446,-.352,.695),(.285,-.352,.785)],.046,black,'Steering column')
+for a in [0,pi,1.5*pi]:
+    line([(.285,-.352,.785),(.285+.034*sin(a),-.352+.165*cos(a),.785+.15*sin(a))],.022,carbon,'Wheel spoke')
 for k in (-1,1):
-    pts=[]
-    for u in np.linspace(1.48,6.94,36):
-        q=max(.08,min(1,(u-1.37)*.73,(7-u)*.73))
-        row=[]
-        for t in np.linspace(.983-.226*q,.991,13):
-            x,y,z=roof(u,k*t,.007)
-            row.append([x,y+k*.007,z])
-        pts.append(row)
-    C.grid(pts,glass,flip=k==-1,tag='Side glass')
-    for i in [0,-1]:line([row[i] for row in pts],.012,black,'Blackwork')
-    line(pts[12],.019,gasket,'Pillar')
+    line([roof(3.61,k*t) for t in np.linspace(side_top(3.61),.991,21)],.019,gasket,'Pillar')
     line([(.625,k*.753,.928),(.57,k*.95,1.014)],.023,black,'Mirror arms')
     C.grid([[ (.575+.083*cos(a)*cos(b),k*(1.018+.116*sin(b)),1.04+.062*sin(a)*cos(b)) for a in np.linspace(0,2*pi,32)]for b in np.linspace(-1.55,1.55,25)],paint,flip=k<0,tag='Mirrors')
     C.grid([[(.512-.013*q,k*(1.019+.088*q*cos(a)),1.04+.049*q*sin(a)) for a in np.linspace(0,2*pi,40)]for q in np.linspace(.01,1,9)],glass,flip=k>0,tag='Mirror inserts')
@@ -253,7 +310,8 @@ for k in (-1,1):
             arc=np.linspace(-.12,pi+.12,93)
             C.grid([[(x+rad*cos(a),k*(flank(x+rad*cos(a))*.977+b),.354+rad*sin(a)+zoff) for b in np.linspace(-.103,.015,5)]for a in arc],mat,flip=k<0,tag='Rolled arch')
 C.export()
-objects=C.blender(True)
+panes.export()
+objects=C.blender(True)+panes.blender(True)
 # One rotational asset, instanced at the four suspension hardpoints.
 W=Model('Rim')
 def lathe(section,mat,name):
@@ -290,6 +348,11 @@ for j,(x,y) in enumerate([(-1.36,.859),(-1.36,-.859),(1.34,.847),(1.34,-.847)]):
         instance.rotation_euler.z=pi if y<0 else 0
 print('preflight',bl_shape.preflight())
 print('GT',len(objects), 'body pieces')
-bpy.ops.file.pack_all()
+for asset in bpy.data.images:
+    if asset.source=='FILE' and asset.filepath:
+        filename=Path(bpy.path.abspath(asset.filepath))
+        blob=filename.read_bytes()
+        asset.filepath='//Maps/'+filename.name
+        asset.pack(data=blob,data_len=len(blob))
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(art/'Fastback.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(art/'Fastback.blend'),compress=True,relative_remap=False)

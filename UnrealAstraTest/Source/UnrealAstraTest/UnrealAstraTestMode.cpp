@@ -42,6 +42,8 @@ struct Traffic {
     bool Opposite;
     int Model;
     bool Exit;
+    double Station=0,Velocity=0,Side=0;
+    USpotLightComponent* Beam=nullptr;
 };
 static double Smooth(double X,double A,double B) {
     const double T=FMath::Clamp((X-A)/(B-A),0.,1.);
@@ -70,7 +72,6 @@ struct FUnrealAstraTestScene
     UStaticMeshComponent* Wheels[4]{};
     USpotLightComponent* Beams[2]{};
     UPointLightComponent* Tail=nullptr;
-    USpotLightComponent* RoadBeams[6]{};
     bool InputTest=false;
     USoundWaveProcedural* Stream=nullptr;
     UAudioComponent* Player=nullptr;
@@ -119,8 +120,10 @@ struct FUnrealAstraTestScene
     static constexpr const TCHAR* Views[]={TEXT("01-Boulevard"),TEXT("02-Bridge"),TEXT("03-Fork"),TEXT("04-Terrace"),TEXT("05-Crossing"),TEXT("06-Downtown")};
     float Closest=10000.f;
     int Encounters=0;
-    TArray<USpotLightComponent*> Pools;
-    TArray<int> PoolIndices;
+    // Each light stays attached to its own emitter for the whole drive.
+    struct Fixture { USpotLightComponent* Light; USpotLightComponent* Near; FVector P; float Power; };
+    TArray<Fixture> Fixtures;
+    TOptional<double> PassingLane;
     TArray<Lamp> Street;
     TArray<Path> Track;
     TArray<Traffic> Others;
@@ -220,14 +223,25 @@ struct FUnrealAstraTestScene
         Mist->SetStartDistance(1700);
         Mist->SetFogMaxOpacity(.86f);
         Mist->SetFogInscatteringColor(FLinearColor(.016f,.024f,.047f));
-        for (int I=0; I<(IsWebBuild?24:41); ++I){
-            USpotLightComponent* L=Spot(28,68,32,650);
-            L->SetWorldRotation(FRotator(-89.6f,0,0));
+        for(const auto& Source:Street){
+            auto* L=Spot(28,68,32,0);
+            L->SetWorldLocationAndRotation(Source.P,FRotator(-89.6f,0,0));
             L->SetSourceRadius(34);
             L->SetSoftSourceRadius(52);
-            L->SetCastShadows(I<4);
-            Pools.Add(L);
-            PoolIndices.Add(-1);
+            L->SetLightColor(Source.Warm==1?FLinearColor(1.f,.493f,.198f):FLinearColor(.805f,.893f,1));
+            L->SetVisibility(false);
+            const float Watts=Source.Warm==3?1395.f:Source.Warm==1?648.f:Source.Warm==2?250.f:432.f;
+            USpotLightComponent* Near=nullptr;
+            if(!IsWebBuild && Source.Warm==0){
+                Near=Spot(28,68,32,0);
+                Near->SetWorldLocationAndRotation(Source.P,FRotator(-89.6f,0,0));
+                Near->SetLightColor(FLinearColor(.805f,.893f,1));
+                Near->SetSourceRadius(34);
+                Near->SetSoftSourceRadius(52);
+                Near->SetCastShadows(true);
+                Near->SetVisibility(false);
+            }
+            Fixtures.Add(Fixture{L,Near,Source.P,Watts});
         }
         for (auto& L : Beams) {
             L=Spot(12,34,59,492);
@@ -236,10 +250,11 @@ struct FUnrealAstraTestScene
             L->SetSourceRadius(7);
             L->SetSpecularScale(.035f);
         }
-        for(auto& L:RoadBeams){
-            L=Spot(11,32,42,462);
-            L->SetLightColor(FLinearColor(.72f,.82f,1));
-            L->SetSpecularScale(.34f);
+        for(auto& Bot:Others){
+            Bot.Beam=Spot(11,32,42,0);
+            Bot.Beam->SetLightColor(FLinearColor(.72f,.82f,1));
+            Bot.Beam->SetSpecularScale(.34f);
+            Bot.Beam->SetVisibility(false);
         }
         Tail=Component<UPointLightComponent>();
         Tail->SetIntensityUnits(ELightUnits::Candelas);
@@ -278,24 +293,24 @@ struct FUnrealAstraTestScene
         Meshes.MakeFinish(TEXT("Gloss|"))->SetTextureParameterValue(TEXT("Live"),RT);
     }
     void UpdateLights(const FTransform& Body) {
-        TArray<TPair<float,int>,TInlineAllocator<60>> Near;
-        for(int I=0;I<Street.Num();++I){
-            const FVector Diff=Street[I].P-Body.GetLocation();
-            double F=FVector::DotProduct(Body.GetUnitAxis(EAxis::X),Diff);
-            if(F<-3400 || Diff.SizeSquared()>FMath::Square(29600.)) continue;
-            Near.Emplace(float(Diff.SizeSquared()),I);
-        }
-        Near.Sort([](const auto& L,const auto& R){return L.Key<R.Key;});
-        for(int I=0; I<Pools.Num(); ++I){
-            const int Next=I<Near.Num()?Near[I].Value:-1;
-            if(Next==PoolIndices[I])continue;
-            PoolIndices[I]=Next; auto* L=Pools[I];
-            if(Next<0){L->SetVisibility(false);continue;}
-            const auto& Source=Street[Next];
-            L->SetWorldLocation(Source.P);
-            L->SetVisibility(true);
-            L->SetIntensity(Source.Warm==3?1395:Source.Warm==1?648:Source.Warm==2?250:432);
-            L->SetLightColor(Source.Warm==1?FLinearColor(1.f,.493f,.198f):FLinearColor(.805f,.893f,1));
+        const FVector Eye=Camera->GetActorLocation();
+        const double Far=IsWebBuild?18100.:35900.;
+        for(auto& Fixture:Fixtures){
+            auto* L=Fixture.Light;
+            const double D2=FVector::DistSquared(Eye,Fixture.P);
+            if(D2>=Far*Far){
+                if(L->IsVisible())L->SetVisibility(false);
+                if(Fixture.Near && Fixture.Near->IsVisible())Fixture.Near->SetVisibility(false);
+                continue;
+            }
+            const double Fade=1.-Causeway::Smooth(FMath::Sqrt(D2),Far*.455,Far);
+            const double NearWeight=Fixture.Near?1.-Causeway::Smooth(FMath::Sqrt(D2),2700.,5700.):0.;
+            L->SetIntensity(float(Fixture.Power*Fade*(1.-NearWeight)));
+            if(L->IsVisible()!=(NearWeight<1.))L->SetVisibility(NearWeight<1.);
+            if(Fixture.Near){
+                Fixture.Near->SetIntensity(float(Fixture.Power*NearWeight));
+                if(Fixture.Near->IsVisible()!=(NearWeight>0.))Fixture.Near->SetVisibility(NearWeight>0.);
+            }
         }
         for(int I=0;I<2;I++) {
             const float K=I?-1.f:1.f;
@@ -357,12 +372,12 @@ struct FUnrealAstraTestScene
         if(Review){Paused=true;Auto=true;Seek(Start);}
         Meshes.Assemble(Root);
         ReadTrack();
-        Car=Meshes.Moving(TEXT("GT"));
+        Car=Meshes.Moving(TEXT("GT"),true);
         GroundShade=Meshes.Moving(TEXT("Shade"));
         Sky=Meshes.Moving(TEXT("Sky"));
         for(auto& Wheel:Wheels) Wheel=Meshes.Moving(TEXT("Rim"));
         auto AddTraffic=[&](int N,double D,double V,double Y,bool Reverse=false,bool Exit=false){
-            Others.Add(Traffic{Meshes.Moving(FString::Printf(TEXT("Traffic%d"),N)),Meshes.Moving(TEXT("Shade")),D,V,Y,Reverse,N,Exit});
+            Others.Add(Traffic{Meshes.Moving(FString::Printf(TEXT("Traffic%d"),N),true),Meshes.Moving(TEXT("Shade")),D,V,Y,Reverse,N,Exit});
         };
         AddTraffic(3,0,0,0);
         AddTraffic(0,88,21.5,.08);
@@ -381,6 +396,7 @@ struct FUnrealAstraTestScene
         AddTraffic(4,547,15.4,3.73,false,true);
         AddTraffic(6,679,15.4,3.73,false,true);
         for(int I=0; I<44; ++I) AddTraffic((I*7+1)%9,46+I*57,19+(I%3)*4,((I*5)%3-1)*3.65,true);
+        ResetTraffic();
         Lighting();
         BeginSound();
         Camera=Root->GetWorld()->SpawnActor<ACameraActor>();
@@ -467,26 +483,12 @@ struct FUnrealAstraTestScene
         Camera->SetActorLocationAndRotation(Eye,Look);
         if(Stride>.15 && PC->PlayerCameraManager)PC->PlayerCameraManager->SetGameCameraCutThisFrame();
         UpdateLights(Body);
-        struct FTravelView { double D,Side;FTransform Pose;};
-        TArray<FTravelView,TInlineAllocator<32>> VisibleCars;
-        int Id=0;
         for(auto& Bot:Others){
-            double D=Bot.Start+Bot.Speed*(Bot.Opposite?-Time:Time);
-            double Side=Bot.Lane;
-            if(Id==0){
-                const double Lag=FMath::Max(0.,35-Time);
-                D=Causeway::Distance(Time)+19+.23*Lag*Lag+.035*FMath::Square(FMath::Max(0.,Time-47));
-                Side=3.64*(1-Causeway::Smooth(Time,23,28))+.06*FMath::Cos(Time);
-            }
-            if(Bot.Exit) Side=At(D).Branch;
-            else if(Bot.Opposite) Side+=At(D).Oncoming;
-            else if(Id>0)Side+=FMath::Sin(.44*Time+Id*4)*.115;
+            const double D=Bot.Station,Side=Bot.Side;
             const bool Visible=(D>-96&&D<1960 && D-S>-68 && D-S<488 && (!Bot.Opposite||D<1196) && (!Bot.Exit||D<1170) && (Bot.Opposite||Bot.Exit||FMath::Abs(Side)<At(D).Half-1.04));
-            if(Bot.Mesh->IsVisible()!=Visible){Bot.Mesh->SetVisibility(Visible);Bot.Shade->SetVisibility(Visible);}
+            if(Bot.Mesh->IsVisible()!=Visible){Bot.Mesh->SetVisibility(Visible,true);Bot.Shade->SetVisibility(Visible);}
+            if(!Visible && Bot.Beam->IsVisible())Bot.Beam->SetVisibility(false);
             if(Visible){
-                if(!Auto && !Bot.Opposite && D>S && D-S<5.13 && FMath::Abs(Side-Offset)<1.96){
-                    S=FMath::Max(-10.,D-5.16);Speed=FMath::Min(Speed,Id==0 ? 16. : double(Bot.Speed));Brake=true;
-                }
                 FTransform T=Along(D,Side);
                 if(Bot.Opposite || Bot.Exit){
                     // Use two points on this carriageway to capture both its grade and yaw at a split.
@@ -499,7 +501,12 @@ struct FUnrealAstraTestScene
                     T=FTransform((Center(D+StepM)-Center(D-StepM)).Rotation(),Center(D));
                 }
                 Bot.Mesh->SetWorldTransform(T);
-                VisibleCars.Add(FTravelView{D,Side,T});
+                const double Fade=1.-Causeway::Smooth(FMath::Abs(D-S),52.,D<S?67.:145.);
+                if(Fade>0.){
+                    Bot.Beam->SetWorldLocationAndRotation(T.TransformPosition(FVector(251,0,67)),T.GetRotation()*FRotator(-4.1,0,0).Quaternion());
+                    Bot.Beam->SetIntensity(float(462.*Fade));
+                    if(!Bot.Beam->IsVisible())Bot.Beam->SetVisibility(true);
+                }else if(Bot.Beam->IsVisible())Bot.Beam->SetVisibility(false);
                 if(Auto && Recording && Step>=0 && FMath::Abs(Side-Offset)<2.16){
                     Closest=FMath::Min(Closest,float(FMath::Abs(D-S)));
                     if (FMath::Abs(D-S)<6.)++Encounters;
@@ -507,18 +514,101 @@ struct FUnrealAstraTestScene
                 T.AddToTranslation(FVector(0,0,2.81));
                 Bot.Shade->SetWorldTransform(T);
             }
-            ++Id;
         }
-        VisibleCars.Sort([this](const auto& A,const auto& B){return FMath::Abs(A.D-S)<FMath::Abs(B.D-S);});
-        for(int i=0;i<6;i++){
-            auto* L=RoadBeams[i];
-            bool Active=i<VisibleCars.Num() && FMath::Abs(VisibleCars[i].D-S)<99;
-            L->SetVisibility(Active);
-            if(Active){
-                auto& T=VisibleCars[i].Pose;
-                L->SetWorldLocationAndRotation(T.TransformPosition(FVector(251,0,67)),T.GetRotation()*FRotator(-4.1,0,0).Quaternion());
+    }
+    static double Van(double T){
+        return Causeway::Distance(T)+19.+.23*FMath::Square(FMath::Max(0.,35-T))+.035*FMath::Square(FMath::Max(0.,T-47));
+    }
+    double LeftBound(double X) const{
+        // The temporary lane closure occupies the left shoulder and the taper.
+        const double Work=Causeway::Smooth(X,42.,74.)*(1.-Causeway::Smooth(X,82.,105.));
+        return FMath::Max(1.09-At(X).Half,-5.+3.78*Work);
+    }
+    bool OnRoute(const Traffic& T) const{
+        return !T.Opposite && (T.Exit?T.Station<885.:FMath::Abs(T.Side)<At(T.Station).Half-1.04);
+    }
+    const Traffic* Leader(double X,double Y) const{
+        const Traffic* Nearest=nullptr;
+        for(const auto& C:Others){
+            if(C.Station<=X || (Nearest && C.Station>=Nearest->Station) || FMath::Abs(C.Side-Y)>=2.24 || !OnRoute(C))continue;
+            Nearest=&C;
+        }
+        return Nearest;
+    }
+    void PositionTraffic(Traffic& C,int Index) const{
+        if(C.Opposite)C.Side=At(C.Station).Oncoming+C.Lane;
+        else if(C.Exit)C.Side=At(C.Station).Branch;
+        else if(!Index)C.Side=3.64*(1-Causeway::Smooth(Time,23,28))+.06*FMath::Cos(Time);
+        else C.Side=C.Lane+.115*FMath::Sin(.44*Time+Index*4);
+    }
+    void ResetTraffic(){
+        PassingLane.Reset();
+        for(int I=0;I<Others.Num();++I){
+            auto& C=Others[I];
+            C.Velocity=!I?(Van(Time+.05)-Van(Time))*20.:(C.Opposite?-C.Speed:C.Speed);
+            C.Station=!I?Van(Time):C.Start+C.Velocity*Time;
+            PositionTraffic(C,I);
+        }
+    }
+    void AdvanceTraffic(double Dt){
+        // Read the previous positions for all vehicles before advancing any of them.
+        for(int I=0;I<Others.Num();++I){
+            auto& C=Others[I];
+            if(C.Opposite)continue;
+            double Desired=I?C.Speed:(Van(Time+.05)-Van(Time))*20.;
+            if(OnRoute(C)){
+                auto Follow=[&](double X,double Y,double V){
+                    if(X>C.Station && FMath::Abs(Y-C.Side)<2.24)
+                        Desired=FMath::Min(Desired,FMath::Max(0.,V+.75*(X-C.Station-7.-V*.5)));
+                };
+                Follow(S,Offset,Speed);
+                if(const Traffic* Ahead=Leader(C.Station,C.Side))Follow(Ahead->Station,Ahead->Side,Ahead->Velocity);
+            }
+            C.Velocity=FMath::Clamp(Desired,FMath::Max(0.,C.Velocity-12.*Dt),C.Velocity+3.*Dt);
+        }
+        for(int I=0;I<Others.Num();++I){
+            auto& C=Others[I]; C.Station+=C.Velocity*Dt;
+            PositionTraffic(C,I);
+        }
+    }
+    bool CanPass(double Y) const{
+        if(FMath::Abs(Y-Offset)<2.9 || FMath::Abs(Y-Offset)>4.6)return false;
+        for(double T : {0.,1.,2.,3.,4.}){
+            double X=S+T*Speed;
+            if(Y<LeftBound(X)||Y>At(X).Half-1.12)return false;
+        }
+        for(const auto& C:Others){
+            if(!OnRoute(C)||FMath::Abs(C.Side-Y)>2.4)continue;
+            const double Gap=C.Station-S,Future=Gap+3.6*(C.Velocity-Speed);
+            if(FMath::Abs(Gap)<9. || FMath::Abs(Future)<12. || Gap*Future<=0.)return false;
+        }
+        return true;
+    }
+    void Guide(double Dt){
+        double Destination=Causeway::Drift(Time);
+        if(PassingLane.IsSet()){
+            Destination=PassingLane.GetValue();
+            if(FMath::Abs(Offset-Destination)<.06 && At(S+Speed*3).Half<4.9){
+                PassingLane.Reset(); Destination=0.;
             }
         }
+        if(const Traffic* Ahead=Leader(S,Offset)){
+            const double Closing=Speed-Ahead->Velocity;
+            if(Closing>.6 && Ahead->Station-S<14.+Closing*4.5 && FMath::Abs(Destination-Offset)<1.8){
+                for(double Lane : {0.,-3.62,3.62}){
+                    if(CanPass(Lane)){PassingLane=Lane;Destination=Lane;break;}
+                }
+            }
+        }
+        Destination=FMath::Clamp(Destination,LeftBound(S),At(S).Half-1.09);
+        const double Dy=FMath::Clamp(Destination-Offset,-Dt*1.76,Dt*1.76);
+        const double CruiseSpeed=(Causeway::Distance(Time+.1)-Causeway::Distance(Time))*10.;
+        Speed=FMath::Clamp(CruiseSpeed,FMath::Max(0.,Speed-4.5*Dt),Speed+6.5*Dt);
+        RelativeHeading+= (FMath::Atan(Dy/Dt/FMath::Max(5.,Speed))-RelativeHeading)*FMath::Min(1.,Dt*8.);
+        Offset+=Dy;
+        S+=Speed*Dt*FMath::Cos(RelativeHeading);
+        Steer=FMath::Clamp(RelativeHeading*2.7+(At(S+3).Heading-At(S).Heading)*2,-1.,1.);
+        Brake=Speed<PrevSpeed-.1*Dt;
     }
     void Seek(double Seconds)
     {
@@ -529,6 +619,7 @@ struct FUnrealAstraTestScene
         Brake=Time>28 && Time<35;
         Spin=S/.355;
         Steer=Roll=0.;
+        ResetTraffic();
     }
 #if PLATFORM_WINDOWS
     bool bCursorReleased=false;
@@ -580,7 +671,7 @@ struct FUnrealAstraTestScene
             }
             if(PC->WasInputKeyJustPressed(EKeys::R)){Seek(0);if(!Auto)Speed=PrevSpeed=0.;Pose(0);}
             if(PC->WasInputKeyJustPressed(EKeys::P))Paused=!Paused;
-            if(PC->WasInputKeyJustPressed(EKeys::Tab))Auto=!Auto;
+            if(PC->WasInputKeyJustPressed(EKeys::Tab)){Auto=!Auto;PassingLane.Reset();}
 
         }
         auto Down=[&](FKey K){return PC->IsInputKeyDown(K);};
@@ -590,18 +681,24 @@ struct FUnrealAstraTestScene
         if(X==0 && FMath::Abs(PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftX))>.11) X=PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftX);
         if(!Recording && (X!=0||Throttle>.18||Stop>.18||Down(EKeys::SpaceBar))) Auto=false;
         if(Paused&&!Recording)return;
+        const double PreviousTime=Time;
         if(Recording) Time=Start+FMath::Max(0,Step)*(Stride>.001?double(Stride):1./FPS);
         else Time+=Dt;
         PrevSpeed=Speed;
+        const double Elapsed=Time-PreviousTime;
+        if(Recording && (Elapsed>.1 || Elapsed<=0.)){
+            Seek(Time);
+            Pose(0);
+            return;
+        }
+        if(Elapsed<=0)return;
+        AdvanceTraffic(Elapsed);
+        const double Before=S;
+        const double OldSide=Offset;
         if(Auto){
-            S=Causeway::Distance(Time);
-            Speed=100*(Causeway::Distance(Time+.01)-S);
-            Offset=Causeway::Drift(Time);
-            RelativeHeading=FMath::Atan((Causeway::Drift(Time+.04)-Causeway::Drift(Time-.04))/(.08*Speed));
-            Steer=FMath::Clamp(RelativeHeading*2.7+(At(S+3).Heading-At(S).Heading)*2,-1.,1.);
-            Brake=Time>28&&Time<35;
-            Spin=S/.355;
+            Guide(Elapsed);
         }else{
+            PassingLane.Reset();
             double Old=S;
             Brake=Stop>.05||Down(EKeys::SpaceBar);
             const double Drag=.46+.0023*Speed*Speed;
@@ -619,10 +716,27 @@ struct FUnrealAstraTestScene
                 Speed*=1-FMath::Abs(RelativeHeading)*.54;
                 RelativeHeading*= -.15;
             }
-            Spin+=Dt*Speed/.355;
         }
+        if(const Traffic* Lead=Leader(Before,Offset)){
+            const double Gap=Lead->Station-Before;
+            const double Safe=FMath::Sqrt(FMath::Square(Lead->Velocity)+18.*FMath::Max(0.,Gap-7.-.39*Lead->Velocity));
+            const double Bound=FMath::Max(0.,(Gap-5.75)/Elapsed);
+            const double Limited=FMath::Min(Bound,FMath::Max(Safe,Speed-13.*Elapsed));
+            if(Speed>Limited){
+                Speed=Limited; Brake=true;
+                S=FMath::Min(S,Before+Speed*Elapsed);
+            }
+        }
+        for(const auto& CarAhead:Others){
+            if(OnRoute(CarAhead) && FMath::Abs(CarAhead.Station-S)<5.85 &&
+               FMath::Abs(CarAhead.Side-Offset)<2.24 && FMath::Abs(CarAhead.Side-Offset)<FMath::Abs(CarAhead.Side-OldSide)){
+                Offset=OldSide; RelativeHeading=0.; break;
+            }
+        }
+        Offset=FMath::Clamp(Offset,LeftBound(S),At(S).Half-1.09);
+        Spin+=(S-Before)/.355;
         Roll=FMath::FInterpTo(Roll,Steer*1.36,Dt,6.);
-        if(S>1830){S=Time=Offset=RelativeHeading=0;}
+        if(S>1830){Seek(0.);if(!Auto)Speed=PrevSpeed=0.;}
         Pose(Dt);
     }
 #if PLATFORM_WINDOWS

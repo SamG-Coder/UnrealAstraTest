@@ -1,8 +1,9 @@
 {
+  "parked_window_sets": 78,
   "start_sightline_obstructions": [],
-  "geometry_files": 146,
-  "original_triangles": 12676424,
-  "placements": 1308,
+  "geometry_files": 156,
+  "original_triangles": 13268252,
+  "placements": 1386,
   "baked": 108,
   "missing": [],
   "planting_conflicts": [],

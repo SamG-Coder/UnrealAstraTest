@@ -212,7 +212,7 @@ void FUnrealAstraTestMeshes::Register(UStaticMeshComponent* C)
 #endif
 }
 
-UStaticMeshComponent* FUnrealAstraTestMeshes::Moving(const FString& Name)
+UStaticMeshComponent* FUnrealAstraTestMeshes::Moving(const FString& Name, bool bGlazed)
 {
     auto* C=NewObject<UStaticMeshComponent>(Host);
     Apply(C,Name);
@@ -222,6 +222,19 @@ UStaticMeshComponent* FUnrealAstraTestMeshes::Moving(const FString& Name)
     C->SetCastShadow(Name!=TEXT("Sky") && Name!=TEXT("Shade"));
     Host->AddInstanceComponent(C);
     Register(C);
+    // Keep the transparent surfaces off the Nanite body and in its local frame.
+    if (bGlazed)
+    {
+        auto* Glass=NewObject<UStaticMeshComponent>(Host);
+        Glass->SetMobility(EComponentMobility::Movable);
+        Glass->SetupAttachment(C);
+        Glass->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Glass->SetCanEverAffectNavigation(false);
+        Glass->SetCastShadow(false);
+        Apply(Glass,Name+TEXT("_Glass"));
+        Host->AddInstanceComponent(Glass);
+        Register(Glass);
+    }
     return C;
 }
 void FUnrealAstraTestMeshes::Assemble(AActor* Actor)
@@ -247,7 +260,6 @@ void FUnrealAstraTestMeshes::Assemble(AActor* Actor)
         C->SetCastShadow(!Group.Key.StartsWith(TEXT("Star")));
         C->SetMobility(EComponentMobility::Movable);
         if(Group.Key.StartsWith(TEXT("Grove"))) C->SetCullDistances(19600,28600);
-        if(Group.Key.StartsWith(TEXT("Star"))) C->SetCullDistances(20000,51000);
         Host->AddInstanceComponent(C);
         C->AddInstances(Group.Value,false,false,false);
         Register(C);

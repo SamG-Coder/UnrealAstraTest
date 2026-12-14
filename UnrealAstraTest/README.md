@@ -32,7 +32,7 @@ $env:EMSDK = $env:WASM_EMSDK_ROOT
 .\Builds\Release\Play_UnrealAstraTest.bat
 ```
 
-Package.ps1 prepares a separate project in Builds/Work for each target. Supply `-Work` or `-Destination` for custom paths. Use new work and destination folders when removing or renaming an asset. The staging script copies only required runtime files, validates mesh stamps and builds the web template from the installed engine and Tools/Web. The web renderer uses a smaller light pool, a 64-pixel reflection probe and cooked fallback geometry. Serve only Builds/Release/Wasm. Keep Wasm-Debug and the SDK private. Opening index.html from the filesystem will not work.
+Package.ps1 prepares a separate project in Builds/Work for each target. Supply `-Work` or `-Destination` for custom paths. Use new work and destination folders when removing or renaming an asset. The staging script copies only required runtime files, validates mesh stamps and builds the web template from the installed engine and Tools/Web. The web renderer uses a shorter light fade distance, a 64-pixel reflection probe and cooked fallback geometry. Serve only Builds/Release/Wasm. Keep Wasm-Debug and the SDK private. Opening index.html from the filesystem will not work.
 
 ## Edit the assets
 
@@ -51,6 +51,8 @@ python -m pip install numpy
 python Tools/verify.py
 ```
 
-The verification script checks indices, material references, baked geometry, starting sight lines, pole and tree placement and sampled vehicle clearances during the guided drive. Results are in checks.json. These checks do not cover every manual steering input or every architectural intersection.
+The guided driver checks lead vehicles, predicts lane occupancy and brakes when the gap closes. Tab engages it from the current position. Each road lamp has its own light and each moving vehicle has its own beam. Distant lights fade by range. The nine traffic models and player car have separate translucent glazing attached to their bodies.
+
+The verification script checks indices, material references, baked geometry, starting sight lines, pole and tree placement and parked window transforms and sampled vehicle clearances on the reference timeline. Results are in checks.json. These checks do not cover every manual steering input or every architectural intersection.
 
 For six independent in-engine views, launch the Windows executable with `-UnrealAstraTestStills -windowed -ForceRes -ResX=2560 -ResY=1440`. It exits after the final image. The packaged version saves to `%LOCALAPPDATA%\UnrealAstraTest\Saved\Screenshots\UnrealAstraTestReview`.

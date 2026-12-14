@@ -195,7 +195,7 @@ def library():
         collections['Traffic'+str(i)]=coll
     for name,m in models.items():
         if name.startswith('Route'):continue
-        objects=m.blender(by_part=name.startswith("Tower"))
+        objects=m.blender(by_part=name.startswith("Tower") or name in ("PortableVMS","MarkerDrum"))
         c=bpy.data.collections.new(name)
         for obj in objects:
             bpy.context.collection.objects.unlink(obj)
@@ -261,6 +261,9 @@ def export_layers():
         else:
             triangles+=m.export()
     print(triangles, 'source triangles', len(layers), 'separate transparent layers')
+    # Parked traffic models are linked Blender libraries, not members of models.
+    # Their windscreens must use the same instance transforms as their bodies.
+    layers.update('Traffic'+str(i) for i in range(9))
     return objects+[(n+'_Glass',*tr) for n,*tr in objects if n in layers]
 engine_objects=export_layers()
 with (data/'Blocks.csv').open('w') as f:

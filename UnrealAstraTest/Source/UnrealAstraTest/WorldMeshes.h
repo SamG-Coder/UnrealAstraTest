@@ -15,6 +15,6 @@ struct FUnrealAstraTestMeshes
     void Register(UStaticMeshComponent* Component);
     UMaterialInstanceDynamic* MakeFinish(const FString& Label);
     UStaticMesh* Read(const FString& Name);
-    UStaticMeshComponent* Moving(const FString& Name);
+    UStaticMeshComponent* Moving(const FString& Name, bool bGlazed=false);
     void Assemble(AActor* Actor);
 };

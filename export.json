@@ -122,18 +122,18 @@
   {
     "name": "UnrealAstraTest/Binaries/Wasm/UnrealAstraTest-Wasm-Shipping.wasm",
     "chunks": [
-      "14733d398c34e15c73d36bd571df92dfe21144c1c313dfe896d1635e9607a32c"
+      "9f22dc3b5422302c8ac93f9ac1381e888b9ba3414aaf1239623ef3eea96a9c02"
     ],
     "format": "br",
-    "sha256": "9aa948dcfb4e8f565deaab315853eb6dcaf058af91f5b1afc84227c0db9e5871"
+    "sha256": "bb3331b5b375acd85f13569d6b188f4a061c78e08980e3b8bc8a7d67af902fdf"
   },
   {
     "name": "UnrealAstraTest/Binaries/Wasm/UnrealAstraTest-Wasm-Shipping.wasm.br",
     "chunks": [
-      "14733d398c34e15c73d36bd571df92dfe21144c1c313dfe896d1635e9607a32c"
+      "9f22dc3b5422302c8ac93f9ac1381e888b9ba3414aaf1239623ef3eea96a9c02"
     ],
     "format": "raw",
-    "sha256": "14733d398c34e15c73d36bd571df92dfe21144c1c313dfe896d1635e9607a32c"
+    "sha256": "9f22dc3b5422302c8ac93f9ac1381e888b9ba3414aaf1239623ef3eea96a9c02"
   },
   {
     "name": "UnrealAstraTest/Content/Paks/global.ucas",
@@ -154,44 +154,44 @@
   {
     "name": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.pak",
     "chunks": [
-      "38a794471acf8c39d613eb7fbc84b7612f64f2c1d459f12ec9dc17f6d8aacf8d"
+      "ec2c55e5b67860f4b09a827c32c6c64edfea826ba044c4427266b0ae94b58d6f"
     ],
     "format": "br",
-    "sha256": "90a2bc9f0003dc91f553f36746d8dce53b9b6186e88eab5e5aac05f9abedb9d1"
+    "sha256": "7cea10bcd95f850f9842bfde6d1e619579b14a14ee0d8d127e414f7f225b8364"
   },
   {
     "name": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.pak.br",
     "chunks": [
-      "38a794471acf8c39d613eb7fbc84b7612f64f2c1d459f12ec9dc17f6d8aacf8d"
+      "ec2c55e5b67860f4b09a827c32c6c64edfea826ba044c4427266b0ae94b58d6f"
     ],
     "format": "raw",
-    "sha256": "38a794471acf8c39d613eb7fbc84b7612f64f2c1d459f12ec9dc17f6d8aacf8d"
+    "sha256": "ec2c55e5b67860f4b09a827c32c6c64edfea826ba044c4427266b0ae94b58d6f"
   },
   {
     "name": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.ucas",
     "chunks": [
-      "df7ff93c898577603a3d9a2f8e8f4c6cfad3aff0f56f851a1f32e1956506e611",
-      "4e337480bed77a2ab73bec996b237329da4285615bc9b37bd9441c00544d806d",
-      "3d28ea1cc19033e4fe3a2273b07a157f580c4fb75d483a4ff4e78d89b2a079cb"
+      "73dd81be6cd4bc704e8bf0df18c5c73047a494cbcee5fc8f621552d38855372a",
+      "17608a9a3d5b96e4a9bad31dc8274e423854aa9e628242e4ab3e2879f9eeda38",
+      "ec7e544f438a8f965d72a2f60749bdede2151e9e5b49e724d8740e4d1e2dc58a"
     ],
     "format": "gz",
-    "sha256": "642cea21d9c251e1acf9198a1a40937225114e0c9f0607e760711b169c1dfeb7"
+    "sha256": "206e33bf21edf2456ef7ea5e2ea5489963e129d8c4a5c4752e79b27213b7cc12"
   },
   {
     "name": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.utoc",
     "chunks": [
-      "f53d4bc15b659bc0e7068102e14e7008ba6ad6f1f4faad2eaefb9ddc618d27cf"
+      "10437f991f314c923473b8662f1e6118c41b358a69e48c8cf392731e2ced125b"
     ],
     "format": "br",
-    "sha256": "e98c285c45a74edc179ce4c00432f1684db51348e02d82d957a59bc76fbb0469"
+    "sha256": "f6ea6ff9fb22a7dfbf7891dc631da0e16da0cd7599575a025649602992250d5c"
   },
   {
     "name": "UnrealAstraTest/Content/Paks/UnrealAstraTest-Wasm.utoc.br",
     "chunks": [
-      "f53d4bc15b659bc0e7068102e14e7008ba6ad6f1f4faad2eaefb9ddc618d27cf"
+      "10437f991f314c923473b8662f1e6118c41b358a69e48c8cf392731e2ced125b"
     ],
     "format": "raw",
-    "sha256": "f53d4bc15b659bc0e7068102e14e7008ba6ad6f1f4faad2eaefb9ddc618d27cf"
+    "sha256": "10437f991f314c923473b8662f1e6118c41b358a69e48c8cf392731e2ced125b"
   },
   {
     "name": "UnrealAstraTest/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode",
@@ -292,10 +292,10 @@
   {
     "name": "wasm-cache.json",
     "chunks": [
-      "7c3458549644c7cf2d03820de162cf4c186163f2f2f86249dab1d7c1216f45eb"
+      "bf4ef817d11becfc67b6631c017d311313770c53667b70bd7994b2b37847ed92"
     ],
     "format": "raw",
-    "sha256": "7c3458549644c7cf2d03820de162cf4c186163f2f2f86249dab1d7c1216f45eb"
+    "sha256": "bf4ef817d11becfc67b6631c017d311313770c53667b70bd7994b2b37847ed92"
   },
   {
     "name": "wasm-compat.js",
@@ -364,18 +364,18 @@
   {
     "name": "wasm-manifest.json",
     "chunks": [
-      "f0037b3fa350198c3bec1b640fae484e4dfa9395abcd52f5f5ba4ca8a4e95b73"
+      "b7e6d96c29d24371578309c91fa1df242265dc7f56561114c3b5205526f6909b"
     ],
     "format": "br",
-    "sha256": "cdbb48e7263ac823f5355c45fc27c5b9d51bf937697ed0eead230dc0d445d622"
+    "sha256": "f8ff0cb94696c8e57a19c38ff1bf055453f6aa18fa6c90855cd9465dd0219b3d"
   },
   {
     "name": "wasm-manifest.json.br",
     "chunks": [
-      "f0037b3fa350198c3bec1b640fae484e4dfa9395abcd52f5f5ba4ca8a4e95b73"
+      "b7e6d96c29d24371578309c91fa1df242265dc7f56561114c3b5205526f6909b"
     ],
     "format": "raw",
-    "sha256": "f0037b3fa350198c3bec1b640fae484e4dfa9395abcd52f5f5ba4ca8a4e95b73"
+    "sha256": "b7e6d96c29d24371578309c91fa1df242265dc7f56561114c3b5205526f6909b"
   },
   {
     "name": "wasm-memory.js",

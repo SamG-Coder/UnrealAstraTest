@@ -2,7 +2,7 @@
 
 [Open the WebAssembly test](https://samg-coder.github.io/UnrealAstraTest/) · [Download for Windows](https://github.com/SamG-Coder/UnrealAstraTest/releases/latest) · [Open the Unreal project](UnrealAstraTest/)
 
-This is a playable, single-route night driving test built in Unreal Engine 5.9. It follows an original car across a causeway and into the city. The traffic, trees, road, buildings and lighting run in the engine. The guided drive uses a scripted route. You can take the wheel at any point. Side streets and the exit ramp carry scenery and traffic. Free roaming is outside the test.
+This is a playable, single-route night driving test built in Unreal Engine 5.9. It follows an original car across a causeway and into the city. The traffic, trees, road, buildings and lighting run in the engine. The guided drive checks traffic on a fixed route and can overtake or brake. You can take the wheel at any point. Side streets and the exit ramp carry scenery and traffic. Free roaming is outside the test.
 
 ## Run the test
 
@@ -22,6 +22,8 @@ For the web version, open the link in its own tab in desktop Chrome or Edge with
 | Esc | Pause and release the mouse on Windows. Click back into the view or press Esc again to resume. In the browser, release the pointer |
 | Alt + Enter | Toggle fullscreen on Windows |
 | Alt + F4 | Close the Windows application |
+
+The [Astra Drive comparison](https://github.com/SamG-Coder/SmartImposters-AstraDrive) uses the same scene in a standalone Vulkan renderer with NVIDIA DLSS Ray Reconstruction.
 
 ## Work with the project
 

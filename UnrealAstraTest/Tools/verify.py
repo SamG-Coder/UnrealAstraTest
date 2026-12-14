@@ -1,6 +1,7 @@
 """Numerical scene and movement checks, no camera output. Run with Python + NumPy."""
 from pathlib import Path
 import csv, json,struct,hashlib,re
+from collections import Counter
 import numpy as np
 root=Path(__file__).resolve().parents[1]
 data=root/'Content'/'Data'
@@ -10,6 +11,13 @@ assert track.shape==(2195,10) and np.isfinite(track).all()
 assert np.all(np.diff(track[:,0])==1)
 rows=list(csv.reader(open(data/'Blocks.csv')))
 files={r[0] for r in rows}|{'Rim','GT','Shade','Sky'}|{f'Traffic{j}' for j in range(9)}
+files.update({'GT_Glass', *(f'Traffic{i}_Glass' for i in range(9))})
+for i in range(9):
+    car=f'Traffic{i}'
+    parked=Counter(tuple(r[1:]) for r in rows if r[0]==car)
+    glazing=Counter(tuple(r[1:]) for r in rows if r[0]==car+'_Glass')
+    assert parked==glazing,car
+report['parked_window_sets']=sum(r[0].startswith('Traffic') and r[0].endswith('_Glass') for r in rows)
 bounds={}
 needs=[]
 tri_count=0
@@ -106,7 +114,8 @@ for r in rows:
         trees.append((r[0],int(s),round(float(u),2),p[2]))
 report['planting_conflicts']=trees
 report['pole_conflicts']=poles
-# Replay the native traffic timeline and test bounding envelopes at 60 Hz.
+# Sample the analytical reference route and traffic starting envelopes at 60 Hz.
+# These estimates do not evaluate live lane changes, manual inputs or braking.
 t=np.arange(3600)/60
 def sm(a,b):
     q=np.clip((t-a)/(b-a),0,1)

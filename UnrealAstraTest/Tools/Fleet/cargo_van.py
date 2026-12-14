@@ -160,8 +160,15 @@ for s in signs:
         Z=levels(lo,hi)
         loft('Windscreen' if m==glass else 'Front skin',[[front(s*t*(W(z)-.15),z) for t in seq(0,1,44)] for z in Z],m)
         loft('Front return',[[wrap(z,a,1) for a in seq(0,pi/2,14)] for z in Z],trim if m==trim else paint)
-        loft('Rear panel',[[rear(s*t*(W(z)-.11),z) for t in seq(0,1,30)] for z in Z],paint)
         loft('D pillar',[[wrap(z,a,-1) for a in seq(0,pi/2,14)] for z in Z],paint)
+    # The rear skins turn in to the perimeter seal around the two windows.
+    for low,high in [(.346,1.34),(2.414,2.604)]:
+        loft('Rear panel',[[rear(s*t*(W(z)-.11),z) for t in seq(0,1,30)] for z in levels(low,high)],paint)
+    for side in [0,1]:
+        def post(z):
+            a,b=(.754-.088*(z-1.34)/1.074,W(z)-.11) if side else (0,.035)
+            return [rear(s*y,z) for y in seq(a,b,8)]
+        loft('Rear panel',[post(z) for z in levels(1.34,2.414)],paint)
     for lo,hi in [(.346,.841),(.841,.9),(.9,1.38),(1.38,2.194),(2.194,2.604)]:
         Z=levels(lo,hi)
         if lo<.84:
@@ -375,7 +382,10 @@ for s in signs:
         line('Door swage edge',[aft(y,z,d) for y in seq(.008,.828)],.005,paint)
     loft('Door swage',[[aft(y,z,d) for y in seq(.008,.828)] for z,d in [(1.024,0),(1.034,.009),(1.045,.011),(1.105,.005),(1.122,0)]],paint)
     seam('Cargo door',aft,[(0,.49),(.835,.49),(.835,1.587),(.748,2.496),(0,2.496)],b=.016,r=.005)
-    panel('Rear window curb',aft,[(.025,1.331),(.764,1.331),(.676,2.423),(.025,2.423)],black,.095,.015,steps=30)
+    # A hollow moulding, leaving a clear view into the load space.
+    curb=[(.025,1.331),(.764,1.331),(.676,2.423),(.025,2.423)]
+    seam('Rear window curb',aft,curb,black,.017,b=.018,d=.006)
+    seam('Window lip',aft,[(.042,1.35),(.743,1.35),(.657,2.404),(.042,2.404)],black,.014,b=.074,d=.016)
     panel('Tinted rear pane',aft,[(.045,1.353),(.741,1.353),(.654,2.4),(.045,2.4)],rearGlass,.081,.012,.016,steps=24)
     for h in seq(1.462,2.247,10):
         line('Heater filament',[aft(y,h,.030)for y in seq(.069,.647-.03*(h-1.46),24)],.001,trim)

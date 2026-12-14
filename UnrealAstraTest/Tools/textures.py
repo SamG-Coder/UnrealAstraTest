@@ -87,30 +87,28 @@ def signs():
     arr[:,:,:3]=np.where(a[:,:,None]<1.24,195,113)
     arr[:,:,3]=np.where(a<2.3,255,0)
     save('Wire',arr)
-def paving():
-    s=(2048,2048)
-    y,x=np.indices(s,dtype='f')/2048
-    gravel=noise(s,1)
-    stones=noise(s,2)
-    road=96+gravel*11+stones*13+noise(s,4)*7+noise(s,16)*4+noise(s,128)*6+noise(s,256,64)*5+noise(s,1024,64)*4
-    edge=(np.sin(4*pi*y+.3*noise(s,128,64))**2)**7
-    road-=edge*6
-    road-=np.maximum(0,1.2-stones**2)*4
-    road+=5*noise(s,128,4)
-    # Sealed hairline cracks and worn repairs.
-    overlay=Image.new('L',s,0);d=ImageDraw.Draw(overlay)
-    for _ in range(20):
-        x0,y0=rng.uniform(0,2048,2)
-        a=rng.uniform(-pi,pi)
-        pts=[]
-        for j in range(int(rng.integers(9,48))):
-            pts.append((x0,y0));a+=rng.normal()*.29;x0+=13*cos(a);y0+=13*sin(a)+rng.normal()*5
-        d.line(pts,fill=int(rng.integers(15,38)),width=int(rng.integers(1,5)))
-    road-=np.array(overlay)
-    save('Tarmac',road[:,:,None]*np.array([.92,.975,1.02]))
-    h=gaussian_filter(gravel*.3+stones*.36+road*.014,.82)
+def asphalt_maps():
+    # 5.4 m square, equidistant texels. Keep the tyre wear in road coordinates,
+    # leave the repeatable material to describe only aggregate and binder.
+    local=np.random.default_rng(794116)
+    shape=(2048,2048)
+    def field(radius):
+        a=local.standard_normal(shape,dtype=np.float32)
+        if radius:a=gaussian_filter(a,radius,mode='wrap')
+        return a/a.std()
+    grit=field(0)
+    chips=field(.96)
+    coarse=field(1.83)
+    stone=chips*.72+coarse*.35
+    flecks=np.maximum(0,stone-1.05)
+    pores=np.minimum(0,chips+1.0)
+    road=86.0+grit*9+stone*13+flecks*24+pores*11+field(4)*2.35+field(11)*1.16
+    save('Tarmac',road[:,:,None]*np.array([.957,.98,1.004]))
+    h=gaussian_filter(stone*.36+np.minimum(flecks,.86)*.19+grit*.11+pores*.18,.56,mode='wrap')
     dy,dx=np.gradient(h)
-    save('RoadNormal',127.5+127.5*unit(np.stack([-dx*.76,-dy*.76,np.ones_like(dx)],-1)))
+    save('RoadNormal',127.5+127.5*unit(np.stack([-dx*.59,-dy*.59,np.ones_like(dx)],-1)))
+def paving():
+    asphalt_maps()
     s=(1024,1024)
     con=171+noise(s,1)*8+noise(s,3+1)*5+noise(s,32)*6+noise(s,64,256)*9+noise(s,64,8)*6
     for y in [16,1008]:con[y-2:y+2]*=.62

@@ -25,6 +25,7 @@ def put(rel, src=None):
 put('UnrealAstraTest.uproject')
 with (root/'Content/Data/Blocks.csv').open() as table:
     active={row[0] for row in csv.reader(table)} | {'GT','Rim','Shade','Sky'} | {f'Traffic{i}' for i in range(9)}
+active.update({'GT_Glass', *(f'Traffic{i}_Glass' for i in range(9))})
 if len(active) < 5: raise ValueError('Missing mesh inventory')
 for folder in ('Source','Config','Content/Ridge','Content/RidgeGeo','Content/Data'):
     for f in (root/folder).rglob('*'):

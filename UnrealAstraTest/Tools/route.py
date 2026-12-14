@@ -32,7 +32,6 @@ def asphalt(s0,s1,key):
     curb=surface('7e7d77',.67)
     silver=surface('aba8a0',.36,.56)
     dark=surface('363d45',.52,.34)
-    road=surface('dbd7cd',.81,.02,.024,'Road','Tarmac')
     yellow=surface('ffb01a',.55,.03,.31)
     marking=surface('e4dfd3',.56,.03,.083)
     def strip(seq,profiles,finish,repeat=6,scale=1,flip=False):
@@ -52,7 +51,24 @@ def asphalt(s0,s1,key):
         def w(s):return 6.09 if op else width(s)
         def position(s,y,z):
             return xyz(s,y,z+western_z(s) if op else z)
-        strip(seq,lambda s:[(c(s)-w(s),0),(c(s),0),(c(s)+w(s),0)],road,14,3)
+        # One continuous UV field across all 120 m construction sections.
+        # A local station influences the tyre tracks without repeating a dark
+        # patch for each lane or sliding the road texture when it narrows.
+        longitudinal=np.array(seq)[:,None].astype(float)
+        lateral=np.array([np.linspace(-w(s),w(s),67) for s in seq])
+        road_xyz=np.array([[position(s,c(s)+y,0) for y in yy] for s,yy in zip(seq,lateral)])
+        road_uv=np.stack([np.broadcast_to(longitudinal,lateral.shape),lateral],axis=2)/5.4
+        dust=.017*np.sin(.21*longitudinal+2.71*lateral)+.015*np.cos(.083*longitudinal-4.73*lateral)
+        wheel=np.zeros_like(lateral)
+        for lane in [-3.75,0,3.75]:
+            for off in [-.82,.82]:
+                track=lane+off+.062*np.sin(longitudinal*.093+lane)+.025*np.sin(longitudinal*.043-off)
+                wheel+=np.exp(-((lateral-track)/.29)**2)
+        factor=1+dust-wheel*(.097+.027*np.cos(.137*longitudinal+lateral))
+        factor+=np.maximum(0,abs(lateral)-np.array([w(s) for s in seq])[:,None]+.68)*.14
+        mat=surface(col('dbd7cd')*factor.reshape(-1,1),.756,.016,.025,'Road','Tarmac')
+        M.grid(road_xyz,mat,road_uv,tag='Wearing course')
+        M.parts[-1][2][:,13]=np.clip(.757-.108*wheel.reshape(-1),.54,.85)
         strip(seq,lambda s:[(c(s)+w(s),-1.24),(c(s)-w(s),-1.24)],curb)
         for k in (-1,1):
             def edge(s):return c(s)+k*w(s)
